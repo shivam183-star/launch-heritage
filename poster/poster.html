@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>बिहार विरासत | लोकार्पण पोस्टर (A3)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Rozha+One&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      A3 portrait launch poster. Everything is sized in mm.
+      Build with `npm run poster` (writes qr.svg, the PDF and the PNG next to this file).
+      Colours follow src/theme.css; images come from public/.
+    -->
+    <style>
+      @page { size: 297mm 420mm; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { width: 297mm; height: 420mm; overflow: hidden; }
+      body { font-family: 'Poppins', 'Mukta', sans-serif; background: #1f0c02; color: #f4e4c1; text-align: center; line-height: 1.45; }
+
+      .sheet { position: relative; width: 297mm; height: 420mm; display: flex; flex-direction: column; overflow: hidden;
+        background: radial-gradient(ellipse 80% 42% at 50% 34%, #4a2a14 0%, #2a1306 55%, #1f0c02 100%); }
+
+      /* Department (left) and society (right) medallions, a step smaller than the Bihar seal in the centre. */
+      .leaders { flex: none; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; padding: 13mm 16mm 0; }
+      figure { display: flex; flex-direction: column; align-items: center; }
+      figure .ring { width: 44mm; height: 44mm; border-radius: 50%; background: #fff; border: 1.4mm solid #c79a4a; display: grid; place-items: center; overflow: hidden; }
+      figure .ring img { width: 40mm; height: 40mm; object-fit: contain; }
+      figure .ring img.seal { width: 31mm; height: 31mm; }
+      /* The size difference goes above the side circles, so circle bottoms and names line up. */
+      figure.side { padding-top: 10mm; }
+      figure.side .ring { width: 34mm; height: 34mm; border-width: 1.2mm; }
+      figure.side .ring img { width: 30.5mm; height: 30.5mm; }
+      figcaption { margin-top: 3mm; font-size: 5.6mm; font-weight: 700; color: #fff9ee; }
+
+      .title { flex: none; margin-top: 12mm; }
+      .kicker { display: inline-block; border: 0.5mm solid #c79a4a; border-radius: 99mm; padding: 0.4mm 8mm; font-size: 5.6mm; font-weight: 600; color: #d6b26d; }
+      h1 { font-family: 'Rozha One', serif; font-weight: 400; font-size: 22mm; line-height: 1.3; color: #f4e4c1; white-space: nowrap; }
+      .website { display: inline-block; background: #f4e4c1; color: #1f0c02; border-radius: 99mm; padding: 0.4mm 9mm; font-size: 6.8mm; font-weight: 700; }
+
+      .launcher { flex: none; margin-top: 13mm; }
+      .launcher .name { font-size: 10mm; font-weight: 700; color: #fff; line-height: 1.38; }
+      .launcher .role { font-size: 5.6mm; font-weight: 500; color: #d6b26d; }
+      .launcher .by { margin-top: 1mm; font-size: 6.2mm; font-weight: 600; color: #fff; }
+
+      /* निवेदक: the hosts, in order of hierarchy, each a step smaller */
+      .hosts { flex: none; display: flex; flex-direction: column; align-items: center; margin-top: 12mm; }
+      .hosts h3 { display: flex; align-items: center; gap: 5mm; font-family: 'Rozha One', serif; font-weight: 400; font-size: 7mm; color: #d6b26d; margin-bottom: 1.5mm; }
+      .hosts h3::before, .hosts h3::after { content: ''; width: 62mm; height: 0.45mm; background: #c79a4a; }
+      .hosts .first { font-size: 7.8mm; font-weight: 700; color: #fff; line-height: 1.4; }
+      .hosts .post { font-size: 4.3mm; font-weight: 500; color: #f4e4c1; line-height: 1.5; }
+      .hosts .link { width: 20mm; height: 0.35mm; margin: 3mm 0 2mm; background: #c79a4a; opacity: 0.7; }
+      .hosts .second { font-size: 6.6mm; font-weight: 700; color: #fff; line-height: 1.4; }
+
+      .scan { flex: none; align-self: center; display: flex; align-items: center; gap: 7mm; margin-top: 12mm; padding: 1.5mm 9mm 1.5mm 1.5mm;
+        background: #fff9ee; color: #1f0c02; border: 1mm solid #c79a4a; border-radius: 6mm; text-align: left; }
+      .scan img { width: 48mm; height: 48mm; }
+      .scan .lead { font-family: 'Rozha One', serif; font-size: 10mm; line-height: 1.3; color: #a94e2f; }
+      .scan .sub { font-size: 4.4mm; font-weight: 500; color: #5c3a24; }
+      .scan .url { display: inline-block; margin-top: 3mm; background: #1f0c02; color: #f4e4c1; border-radius: 99mm; padding: 1.3mm 5mm; font-size: 5.6mm; font-weight: 600; }
+
+      .when { flex: none; margin-top: 10mm; position: relative; z-index: 1; }
+      .when .date { font-size: 7.8mm; font-weight: 700; color: #fff; line-height: 1.4; }
+      .when .venue { font-size: 5.8mm; font-weight: 600; color: #f4e4c1; }
+
+      /* Cover image band: fills whatever height is left at the foot of the sheet. */
+      .cover { flex: 1; position: relative; min-height: 0; margin-top: 5mm; }
+      .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; }
+      .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #1f0c02 0%, rgb(31 12 2 / 0.35) 22%, rgb(31 12 2 / 0) 55%); }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <section class="leaders">
+        <figure class="side">
+          <div class="ring"><img src="../public/art-culture-logo.png" alt="" /></div>
+          <figcaption>कला एवं संस्कृति विभाग</figcaption>
+        </figure>
+        <figure>
+          <div class="ring"><img class="seal" src="../public/Seal_of_Bihar.svg" alt="" /></div>
+          <figcaption>बिहार सरकार</figcaption>
+        </figure>
+        <figure class="side">
+          <div class="ring"><img src="../public/heritage-logo.webp" alt="" /></div>
+          <figcaption>बिहार विरासत विकास समिति</figcaption>
+        </figure>
+      </section>
+
+      <section class="title">
+        <span class="kicker">वेबसाइट लोकार्पण समारोह</span>
+        <h1>बिहार विरासत विकास समिति</h1>
+        <span class="website">आधिकारिक वेबसाइट</span>
+      </section>
+
+      <section class="launcher">
+        <p class="name">श्री मिहिर कुमार सिंह, भा.प्र.से.</p>
+        <p class="role">विकास आयुक्त, बिहार सरकार</p>
+        <p class="by">द्वारा लोकार्पण।</p>
+      </section>
+
+      <section class="hosts">
+        <h3>निवेदक</h3>
+        <p class="first">श्री प्रणव कुमार, भा.प्र.से.</p>
+        <p class="post">
+          सचिव, कला एवं संस्कृति विभाग, बिहार सरकार<br />
+          अध्यक्ष, कार्यकारी समिति सह मुख्य कार्यकारी अधिकारी,<br />
+          बिहार विरासत विकास समिति
+        </p>
+        <span class="link"></span>
+        <p class="second">प्रो. अनिल कुमार</p>
+        <p class="post">कार्यकारी निदेशक, बिहार विरासत विकास समिति</p>
+      </section>
+
+      <section class="scan">
+        <img src="qr.svg" alt="heritage.bihar.gov.in QR code" />
+        <div>
+          <p class="lead">स्कैन करें</p>
+          <p class="sub">मोबाइल कैमरे से QR कोड स्कैन कर<br />वेबसाइट पर जाएँ</p>
+          <span class="url">heritage.bihar.gov.in</span>
+        </div>
+      </section>
+
+      <section class="when">
+        <p class="date">4 दिसंबर 2026 · अपराह्न 3:30 बजे</p>
+        <p class="venue">स्थान: मुख्य सचिवालय, पटना</p>
+      </section>
+
+      <div class="cover"><img src="../public/heritage-cover.webp" alt="" /></div>
+    </div>
+  </body>
+</html>

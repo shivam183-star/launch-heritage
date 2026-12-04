@@ -1,0 +1,77 @@
+/*
+ * Theme for Tailwind CSS v4, following the Bihar Heritage website: dark brown, terracotta, gold and parchment.
+ */
+
+@theme {
+  /* Type scale, one notch larger than Tailwind's default for easier reading across the app. */
+  --text-xs: 0.8125rem;   --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;   --text-sm--line-height: 1.5rem;
+  --text-base: 1.0625rem; --text-base--line-height: 1.7rem;
+  --text-lg: 1.1875rem;   --text-lg--line-height: 1.8rem;
+  --text-xl: 1.3125rem;   --text-xl--line-height: 1.9rem;
+  --text-2xl: 1.625rem;   --text-2xl--line-height: 2.1rem;
+  --text-3xl: 2rem;       --text-3xl--line-height: 2.4rem;
+  --text-4xl: 2.4rem;     --text-4xl--line-height: 2.75rem;
+  --text-5xl: 3.15rem;    --text-5xl--line-height: 1;
+  --text-6xl: 3.9rem;     --text-6xl--line-height: 1;
+  --text-7xl: 4.65rem;    --text-7xl--line-height: 1;
+
+  /* Colours taken from heritage.bihar.gov.in */
+  --color-brown-950: #1f0c02;
+  --color-brown-900: #1c1510;
+  --color-brown-700: #5c3a24;
+
+  --color-terracotta-700: #a94e2f;
+  --color-terracotta-600: #b85c38;
+  --color-terracotta-500: #c56a3d;
+
+  --color-gold-600: #c79a4a;
+  --color-gold-500: #c2a55d;
+  --color-gold-400: #d6b26d;
+
+  --color-parchment: #f4e4c1;
+  --color-cream: #f8f5f0;
+  --color-cream-50: #fff9ee;
+  --color-ink: #2f241d;
+  --color-line: #e8dfc8;
+
+  --shadow-soft: 0 12px 32px -14px rgb(31 12 2 / 0.28);
+  --shadow-lift: 0 18px 40px -16px rgb(31 12 2 / 0.45);
+
+  --font-sans: 'Poppins', 'Mukta', ui-sans-serif, system-ui, sans-serif;
+  /* Cinzel has no Devanagari, so Hindi headings fall through to Rozha One. */
+  --font-display: 'Cinzel', 'Rozha One', 'Tiro Devanagari Hindi', 'Playfair Display', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection { background: var(--color-gold-400); color: var(--color-brown-950); }
+
+/* Devanagari needs looser leading so vowel marks never clip. */
+:lang(hi) { line-height: 1.7; }
+
+/* Rozha One has a single weight; a synthesised bold would smear it. */
+[data-lang='hi'] .font-display { font-weight: 400; }
+[data-lang='hi'] h1.font-display { line-height: 1.35; }
+
+/* Letter-spacing splits Devanagari letters apart and breaks the shirorekha (the line along the top),
+   so every tracking-* utility is switched off while the site is in Hindi. */
+[data-lang='hi'] *,
+[data-lang='hi'] *::before,
+[data-lang='hi'] *::after { letter-spacing: normal; }
+
+:focus-visible { outline: 3px solid var(--color-terracotta-500); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,78 @@
+/* Small, continuous motion for the launch panel. All of it is switched off for reduced-motion users. */
+
+/* Animatable angle for the travelling outline. */
+@property --launch-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/*
+ * Outline: a thin ring (the mask keeps only a 2px band at the edge) filled with a conic gradient,
+ * so two soft arcs of light sit on opposite sides. Rotating the gradient's angle sends them around the panel.
+ * The glow colour comes from --launch-glow, set in Launch.jsx.
+ */
+.launch-outline {
+  padding: 2px;
+  background: conic-gradient(
+    from var(--launch-angle),
+    transparent 0deg,
+    var(--launch-glow) 50deg,
+    transparent 110deg,
+    transparent 180deg,
+    var(--launch-glow) 230deg,
+    transparent 290deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 1;
+}
+
+/* Wider, faint band just inside the edge: a soft bloom that travels with the ring. */
+.launch-outline--bloom {
+  padding: 10px;
+  opacity: 0.12;
+}
+
+@keyframes launch-outline {
+  to { --launch-angle: 360deg; }
+}
+
+/* A band of light glides across the glass, then rests off-panel before the next pass. */
+@keyframes launch-sweep {
+  0% { transform: translateX(-160%) skewX(-24deg); }
+  28%, 100% { transform: translateX(560%) skewX(-24deg); }
+}
+
+/* The gold hairline on the top edge shimmers side to side. */
+@keyframes launch-hairline {
+  0%, 100% { background-position: 0% 50%; opacity: 0.7; }
+  50% { background-position: 100% 50%; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .launch-outline {
+    animation: launch-outline 9s linear infinite;
+  }
+
+  .launch-sweep {
+    animation: launch-sweep 7s ease-in-out 1.2s infinite;
+  }
+
+  .launch-hairline {
+    background-size: 200% 100%;
+    animation: launch-hairline 5s ease-in-out infinite;
+  }
+}
+
+/* Short landscape screens (such as 1366 × 768 projectors): shrink the panel so the petals stay clear of it. */
+@media (min-width: 768px) and (max-height: 820px) {
+  .launch-panel { zoom: 0.88; }
+}
+
+/* Without motion the sweep band stays hidden; the outline rests as two still arcs. */
+@media (prefers-reduced-motion: reduce) {
+  .launch-sweep { display: none; }
+}
